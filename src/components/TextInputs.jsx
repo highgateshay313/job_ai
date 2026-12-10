@@ -20,6 +20,8 @@ export default function TextInputs() {
   };
 
   async function handleInputInfo() {
+    setError("");
+    setResults(null);
     try {
       const response = await fetch("/api/analyze", {
         method: "POST",
@@ -34,6 +36,7 @@ export default function TextInputs() {
       if (!response.ok) {
         throw new Error(data.error || "Something went wrong");
       }
+
       setResults(mockData);
     } catch (err) {
       setError(err.message);
@@ -59,6 +62,7 @@ export default function TextInputs() {
           Analyze
         </button>
       </div>
+      {error ? <p className="error_message">{error}</p> : ""}
       {results && <Results data={results} />}
     </section>
   );
