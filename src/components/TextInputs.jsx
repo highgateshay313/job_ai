@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./textinputs.css";
+import Results from "./Results.jsx";
 
 export default function TextInputs() {
   const [jobDescription, setJobDescription] = useState("");
@@ -39,41 +40,7 @@ export default function TextInputs() {
           Analyze
         </button>
       </div>
-
-      <div className="api_response_container">
-        <p>Your Score: {mockData.matchScore}%</p>
-        <div>
-          <h2>Matched Skills</h2>
-          <ul>
-            {mockData.matchedSkills.map((item) => (
-              <li key={item} className="skill_items">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2>Missing Skills</h2>
-          <ul>
-            {mockData.missingSkills.map((item) => (
-              <li key={item} className="missing_skills">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2>Suggested Bullets</h2>
-          <ul>
-            {mockData.suggestedBullets.map((item) => (
-              <li key={item} className="suggested_bullets">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <Results data={mockData} />
     </section>
   );
 }
