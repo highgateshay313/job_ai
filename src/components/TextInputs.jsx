@@ -6,6 +6,7 @@ export default function TextInputs() {
   const [jobDescription, setJobDescription] = useState("");
   const [resume, setResume] = useState("");
   const [results, setResults] = useState(null);
+  const [error, setError] = useState("");
 
   const mockData = {
     matchScore: 70,
@@ -18,8 +19,25 @@ export default function TextInputs() {
     ],
   };
 
-  function handleInputInfo() {
-    setResults(mockData);
+  async function handleInputInfo() {
+    try {
+      const response = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobDescription, resume }),
+      });
+
+      const data = await response.json();
+
+      console.log(data);
+
+      if (!response.ok) {
+        throw new Error(data.error || "Something went wrong");
+      }
+      setResults(mockData);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
