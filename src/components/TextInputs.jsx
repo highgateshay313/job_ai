@@ -5,10 +5,7 @@ import Results from "./Results.jsx";
 export default function TextInputs() {
   const [jobDescription, setJobDescription] = useState("");
   const [resume, setResume] = useState("");
-
-  function handleInputInfo() {
-    console.log(jobDescription, resume);
-  }
+  const [results, setResults] = useState(null);
 
   const mockData = {
     matchScore: 70,
@@ -20,6 +17,10 @@ export default function TextInputs() {
       "Built an e-commerce site using React, React Router, Stripe, and Supabase for backend data",
     ],
   };
+
+  function handleInputInfo() {
+    setResults(mockData);
+  }
 
   return (
     <section className="container">
@@ -40,7 +41,7 @@ export default function TextInputs() {
           Analyze
         </button>
       </div>
-      <Results data={mockData} />
+      {results && <Results data={results} />}
     </section>
   );
 }
