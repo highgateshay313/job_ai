@@ -7,6 +7,7 @@ export default function TextInputs() {
   const [resume, setResume] = useState("");
   const [results, setResults] = useState(null);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const mockData = {
     matchScore: 70,
@@ -22,6 +23,7 @@ export default function TextInputs() {
   async function handleInputInfo() {
     setError("");
     setResults(null);
+    setLoading(true);
     try {
       const response = await fetch("/api/analyze", {
         method: "POST",
@@ -40,6 +42,8 @@ export default function TextInputs() {
       setResults(mockData);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -58,8 +62,11 @@ export default function TextInputs() {
             className="resume_input"
           />
         </div>
-        <button className="analyze_btn" onClick={handleInputInfo}>
-          Analyze
+        <button
+          className="analyze_btn"
+          onClick={handleInputInfo}
+          disabled={loading}>
+          {loading ? "Analyzing..." : "Analyze"}
         </button>
       </div>
       {error ? <p className="error_message">{error}</p> : ""}

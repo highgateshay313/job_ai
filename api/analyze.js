@@ -1,4 +1,4 @@
-export default function handler(req, res) {
+export default function analyze(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Use POST" });
   }
