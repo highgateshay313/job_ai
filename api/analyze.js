@@ -1,4 +1,10 @@
-export default function analyze(req, res) {
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+
+export default async function analyze(req, res) {
+  console.log("Key loaded:", !!process.env.ANTHROPIC_API_KEY);
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Use POST" });
   }
@@ -9,5 +15,13 @@ export default function analyze(req, res) {
     return res.status(400).json({ error: "Both fields are required" });
   }
 
-  res.status(200).json({ message: "Hello to the backend server" });
+  const message = await client.messages.create({
+    model: "claude-haiku-5-5",
+    max_tokens: 200,
+    messages: [
+      { role: "user", content: "How do I match with this job description?" },
+    ],
+  });
+  console.log(message);
+  res.status(200).json(message);
 }
