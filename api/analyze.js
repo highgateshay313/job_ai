@@ -17,13 +17,27 @@ export default async function analyze(req, res) {
 
   const message = await client.messages.create({
     model: "claude-haiku-5-5",
-    max_tokens: 1000,
+    max_tokens: 4500,
     messages: [
-      { role: "user", content: "How do I match with this job description?" },
+      {
+        role: "user",
+        content: `
+        Compare the resume to the job description below
+         <resume> ${resume} </resume>
+         <job_description> ${jobDescription} </job_description>`,
+      },
     ],
   });
   console.log(message);
+
   const textBlock = message.content.find((block) => block.type === "text");
+
+  if (!textBlock) {
+    return res
+      .status(500)
+      .json({ error: "Something went wrong, please try again!" });
+  }
+
   const replyText = textBlock.text;
   res.status(200).json({ reply: replyText });
 }
