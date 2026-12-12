@@ -22,7 +22,26 @@ export default async function analyze(req, res) {
       {
         role: "user",
         content: `
-        Compare the resume to the job description below
+        Compare the resume to the job description below.
+        Please respond with only a JSON object: no markdown, no explination before or after.
+        Here is an example of what the shape should look like:
+
+           {
+    "matchScore": 70,
+    "matchedSkills": ["JavaScript", "React", "HTML", "CSS", "API"],
+    "missingSkills": ["TypeScript", "Backend Development", "UI-Testing"],
+    "suggestedBullets": [
+      "Built Popcorn Butter, a movie app that showcases recent and upcoming movie trailers using React, Vite, and the TMDB API",
+      "Built WhiteWalls Transportation, a luxury ride company site using React, React Router, and Stripe",
+      "Built an e-commerce site using React, React Router, Stripe, and Supabase for backend data"
+    ]
+  }
+
+  matchScore: a number from 0 to 100 for how well the resume fits the job
+  matchedSkills: Should list all of the skills from the resume that matches in the job description.
+  missingSkills: Should list all of the skills that are missing from the resume that is listed on the job description.
+  suggestedBullets: rewrite the existing bullets using the job description's wording and only use experience that's actually in the resume, with nothing invented.
+
          <resume> ${resume} </resume>
          <job_description> ${jobDescription} </job_description>`,
       },
@@ -38,6 +57,6 @@ export default async function analyze(req, res) {
       .json({ error: "Something went wrong, please try again!" });
   }
 
-  const replyText = textBlock.text;
-  res.status(200).json({ reply: replyText });
+  const analysis = JSON.parse(textBlock.text);
+  res.status(200).json(analysis);
 }
