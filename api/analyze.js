@@ -3,8 +3,6 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic();
 
 export default async function analyze(req, res) {
-  console.log("Key loaded:", !!process.env.ANTHROPIC_API_KEY);
-
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Use POST" });
   }
@@ -48,7 +46,6 @@ export default async function analyze(req, res) {
         },
       ],
     });
-    console.log(message);
 
     const textBlock = message.content.find((block) => block.type === "text");
 
@@ -61,8 +58,9 @@ export default async function analyze(req, res) {
     const analysis = JSON.parse(textBlock.text);
     res.status(200).json(analysis);
   } catch (err) {
-    console.log(err);
-    res.status(500).json({ error: "Something went wrong please try again!" });
-    return;
+    console.error(err);
+    return res
+      .status(500)
+      .json({ error: "Something went wrong please try again!" });
   }
 }
