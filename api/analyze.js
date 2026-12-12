@@ -15,13 +15,14 @@ export default async function analyze(req, res) {
     return res.status(400).json({ error: "Both fields are required" });
   }
 
-  const message = await client.messages.create({
-    model: "claude-haiku-5-5",
-    max_tokens: 4500,
-    messages: [
-      {
-        role: "user",
-        content: `
+  try {
+    const message = await client.messages.create({
+      model: "claude-haiku-5-5",
+      max_tokens: 4500,
+      messages: [
+        {
+          role: "user",
+          content: `
         Compare the resume to the job description below.
         Please respond with only a JSON object: no markdown, no explination before or after.
         Here is an example of what the shape should look like:
@@ -44,19 +45,24 @@ export default async function analyze(req, res) {
 
          <resume> ${resume} </resume>
          <job_description> ${jobDescription} </job_description>`,
-      },
-    ],
-  });
-  console.log(message);
+        },
+      ],
+    });
+    console.log(message);
 
-  const textBlock = message.content.find((block) => block.type === "text");
+    const textBlock = message.content.find((block) => block.type === "text");
 
-  if (!textBlock) {
-    return res
-      .status(500)
-      .json({ error: "Something went wrong, please try again!" });
+    if (!textBlock) {
+      return res
+        .status(500)
+        .json({ error: "Something went wrong, please try again!" });
+    }
+
+    const analysis = JSON.parse(textBlock.text);
+    res.status(200).json(analysis);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Something went wrong please try again!" });
+    return;
   }
-
-  const analysis = JSON.parse(textBlock.text);
-  res.status(200).json(analysis);
 }
