@@ -22,8 +22,6 @@ export default function TextInputs() {
 
       const data = await response.json();
 
-      console.log(data);
-
       if (!response.ok) {
         throw new Error(data.error || "Something went wrong");
       }
@@ -40,15 +38,21 @@ export default function TextInputs() {
     <section className="container">
       <div className="input_container">
         <div className="input_div">
+          <label htmlFor="description">Job Description</label>
           <textarea
+            id="description"
             value={jobDescription}
             onChange={(e) => setJobDescription(e.target.value)}
             className="job_description"
+            placeholder="Paste a job description here..."
           />
+          <label htmlFor="resume">Resume</label>
           <textarea
+            id="resume"
             value={resume}
             onChange={(e) => setResume(e.target.value)}
             className="resume_input"
+            placeholder="Paste your resume here..."
           />
         </div>
         <button
