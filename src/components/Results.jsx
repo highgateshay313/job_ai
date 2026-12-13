@@ -6,9 +6,9 @@ export default function Results({ data }) {
       <p>Your Score: {data.matchScore}%</p>
       <div>
         <h2>Matched Skills</h2>
-        <ul>
+        <ul className="skill_tag">
           {data.matchedSkills.map((item) => (
-            <li key={item} className="skill_items">
+            <li key={item} className="tag matched_skills">
               {item}
             </li>
           ))}
@@ -16,9 +16,9 @@ export default function Results({ data }) {
       </div>
       <div>
         <h2>Missing Skills</h2>
-        <ul>
+        <ul className="skill_tag">
           {data.missingSkills.map((item) => (
-            <li key={item} className="missing_skills">
+            <li key={item} className="tag missing_skills">
               {item}
             </li>
           ))}

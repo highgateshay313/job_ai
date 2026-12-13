@@ -1,0 +1,25 @@
+.skill_tag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tag {
+    text-align: center;
+    padding: 10px;
+    min-width: 150px;
+    border: none;
+    border-radius: 20px;
+    list-style: none;
+    color: rgb(59, 59, 59);
+}
+
+.matched_skills {
+    background-color: rgb(113, 240, 67);
+}
+
+.missing_skills {
+    background-color: rgb(241, 174, 49);
+}
