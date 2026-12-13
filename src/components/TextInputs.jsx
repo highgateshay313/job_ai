@@ -36,24 +36,39 @@ export default function TextInputs() {
 
   return (
     <section className="container">
+      <div className="heading">
+        <h1 className="heading_h1">
+          Job Matcher <span className="ai">AI</span>
+        </h1>
+      </div>
       <div className="input_container">
         <div className="input_div">
-          <label htmlFor="description">Job Description</label>
-          <textarea
-            id="description"
-            value={jobDescription}
-            onChange={(e) => setJobDescription(e.target.value)}
-            className="job_description"
-            placeholder="Paste a job description here..."
-          />
-          <label htmlFor="resume">Resume</label>
-          <textarea
-            id="resume"
-            value={resume}
-            onChange={(e) => setResume(e.target.value)}
-            className="resume_input"
-            placeholder="Paste your resume here..."
-          />
+          <legend></legend>
+          <div className="input_group">
+            <label className="input_label" htmlFor="description">
+              Job Description
+            </label>
+            <textarea
+              id="description"
+              value={jobDescription}
+              onChange={(e) => setJobDescription(e.target.value)}
+              className="job_description textarea"
+              placeholder="Paste a job description here..."
+            />
+          </div>
+
+          <div className="input_group">
+            <label className="input_label" htmlFor="resume">
+              Resume
+            </label>
+            <textarea
+              id="resume"
+              value={resume}
+              onChange={(e) => setResume(e.target.value)}
+              className="resume_input textarea"
+              placeholder="Paste your resume here..."
+            />
+          </div>
         </div>
         <button
           className="analyze_btn"

@@ -1,3 +1,55 @@
 .error_message {
     color: red;
 }
+
+.input_label {
+    display: block;
+}
+
+.input_div {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.input_group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.textarea {
+    padding: 20px;
+    resize: vertical;
+    min-height: 250px;
+}
+
+.heading_h1 {
+    text-align: center;
+}
+
+.ai {
+    color: green;
+}
+
+.input_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.analyze_btn {
+    border: none;
+    width: 150px;
+    padding: 10px 20px;
+    background-color: green;
+    margin-top: 20px;
+    color: white;
+     font-size: 1.2rem;
+     border-radius: 8px;
+}
+
+.analyze_btn:hover {
+    background-color: rgb(140, 187, 140);
+    cursor: pointer;
+}
