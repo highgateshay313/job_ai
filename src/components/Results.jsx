@@ -5,7 +5,7 @@ export default function Results({ data }) {
 
   if (data.matchScore >= 70) {
     scoreColor = "score_green";
-  } else if (data.matchScore > 40) {
+  } else if (data.matchScore >= 40) {
     scoreColor = "score_orange";
   } else {
     scoreColor = "score_red";

@@ -50,6 +50,11 @@
 }
 
 .analyze_btn:hover {
-    background-color: rgb(140, 187, 140);
+    background-color: rgb(1, 58, 1);
     cursor: pointer;
+}
+
+.analyze_btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

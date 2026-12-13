@@ -43,7 +43,6 @@ export default function TextInputs() {
       </div>
       <div className="input_container">
         <div className="input_div">
-          <legend></legend>
           <div className="input_group">
             <label className="input_label" htmlFor="description">
               Job Description
