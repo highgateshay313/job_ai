@@ -1,3 +1,9 @@
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
 .error_message {
     color: red;
 }
@@ -57,4 +63,11 @@
 .analyze_btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+@media (max-width: 648px) {
+    .input_div {
+        flex-direction: column;
+        gap: 20px;
+    }
 }
